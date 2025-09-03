@@ -1,0 +1,148 @@
+/* --- Main Chat Window Container --- */
+.chat-container {
+  max-width: 800px;
+  margin: 0 auto;
+  height: 75vh; /* 75% of the viewport height */
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Entrance animation */
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Message List Area --- */
+.message-list {
+  flex: 1; /* Takes up all available space */
+  padding: 1.5rem;
+  overflow-y: auto; /* Enables scrolling for messages */
+}
+
+/* --- Individual Message Styling --- */
+.message-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 90%;
+}
+
+.message-bubble {
+  padding: 0.75rem 1.25rem;
+  border-radius: 18px;
+  line-height: 1.6;
+}
+
+.icon-wrapper {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* --- AI Message Specifics --- */
+.ai .icon-wrapper {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+}
+.ai .message-bubble {
+  background-color: #293548; /* Darker surface color */
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+}
+
+/* --- User Message Specifics --- */
+.user {
+  justify-content: flex-end; /* Aligns to the right */
+  margin-left: auto; /* Pushes the whole wrapper to the right */
+}
+.user .icon-wrapper {
+  background-color: #475569; /* slate-600 */
+  color: white;
+  order: 2; /* Puts the icon after the bubble */
+}
+.user .message-bubble {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  font-weight: 700;
+  border-bottom-right-radius: 4px;
+}
+
+/* --- Loading Indicator (Typing dots) --- */
+.loading-dots span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-secondary);
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+/* --- Input Form Styling --- */
+.chat-form {
+  display: flex;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.5); /* bg-slate-900 with transparency */
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background-color: #334155; /* slate-700 */
+  border: 1px solid var(--border-color);
+  border-radius: 8px 0 0 8px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.chat-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}
+
+.send-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent-color);
+  border: none;
+  color: var(--background-color);
+  font-weight: 700;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.send-button:hover {
+  background-color: #67e8f9; /* Lighter cyan */
+}
+.send-button:disabled {
+  background-color: #475569;
+  cursor: not-allowed;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+  .chat-container {
+    height: 85vh;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}

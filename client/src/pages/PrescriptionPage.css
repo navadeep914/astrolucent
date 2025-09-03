@@ -1,0 +1,135 @@
+.page-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  height: 85vh;
+}
+
+.analysis-panel, .chat-panel {
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.analysis-content {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.chat-panel .message-list {
+    height: calc(100% - 70px); /* Adjust height for form */
+}
+
+/* Use existing chat styles from SymptomAnalyzerPage.css */
+/* Add this import at the top of your new PrescriptionPage.css file */
+@import './SymptomAnalyzerPage.css';
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}/* This MUST be the first line to import shared chat styles */
+@import './SymptomAnalyzerPage.css';
+
+.page-layout {
+  display: grid;
+  grid-template-columns: 40% 1fr; /* Analysis panel is narrower */
+  gap: 2rem;
+  height: 85vh;
+}
+
+.analysis-panel, .chat-panel {
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.analysis-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.analysis-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.upload-label:hover {
+  border-color: var(--accent-color);
+  background-color: rgba(30, 41, 59, 0.5);
+}
+
+.upload-label-text {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.analyze-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  margin-top: 1.5rem;
+  background: linear-gradient(90deg, var(--accent-color), #0ea5e9);
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.analyze-button:hover {
+  opacity: 0.9;
+}
+
+.analyze-button:disabled {
+  background: #475569;
+  cursor: not-allowed;
+}
+
+.analysis-content {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1; /* Allows it to take up remaining space */
+}
+
+.chat-panel .message-list {
+  height: calc(100% - 70px);
+}
+
+/* --- Responsive adjustments --- */
+@media (max-width: 1024px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
